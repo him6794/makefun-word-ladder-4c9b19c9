@@ -39,7 +39,7 @@ def _shortest(start, end, words):
         for w in front:
             for i in range(L):
                 for nb in index.get(w[:i] + b'*' + w[i + 1:], ()):
-                    if nb == w or nb in dist:
+                    if nb in dist or nb == w:
                         continue
                     if nb in other:
                         cand = d + other[nb]
